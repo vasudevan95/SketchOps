@@ -1,0 +1,19 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SketchOps · Architecture studio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f6f2;color:#192920;font:15px/1.5 system-ui;max-width:1260px;padding:0 4%}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{height:78px;border-bottom:1px solid #d3dbd2;font-size:23px;letter-spacing:-1px}small,h3{font:600 12px monospace;letter-spacing:1px;text-transform:uppercase;color:#47715b}h1{font-size:clamp(32px,4vw,54px);letter-spacing:-.055em;line-height:1.1;margin:35px 0 8px}p{color:#526158;margin:6px 0 18px}main{display:grid;grid-template-columns:35% 1fr;gap:22px;margin:28px 0}section,article{background:white;border:1px solid #dce1d9;border-radius:18px;padding:21px;min-width:0}h3{margin:0 0 15px}button,.upload,input,textarea,select{font:inherit;padding:10px 13px;border:1px solid #d6ded6;border-radius:9px;background:white;color:inherit;max-width:100%}button,.upload{cursor:pointer;font-weight:600;font-size:14px}button:hover,.upload:hover{border-color:#258055}.primary{background:#194e38;color:white}textarea,input[type=password]{width:100%;margin:9px 0}summary{cursor:pointer;font-weight:600;margin:15px 0 6px}#preview{width:100%;max-height:185px;object-fit:contain}#map{background:radial-gradient(#c6d5cb 1px,transparent 1px) 0 0/15px 15px,#f6faf6;border-radius:12px;margin:16px 0;display:flex;align-items:center;justify-content:center;min-height:185px;gap:10px;flex-wrap:wrap}#map b{display:block;background:white;border:1px solid #b0cebb;box-shadow:0 3px 4px #183e2310;padding:13px;border-radius:10px;margin:10px 0}pre{background:#13251f;color:#d3f8da;padding:19px;border-radius:12px;overflow:auto;height:220px;margin-bottom:0}#status{color:#875318;overflow-wrap:anywhere}label{cursor:pointer}input{accent-color:#186a48}details{font-size:14px}#source{background:#ddf5dc;padding:6px 10px;border-radius:6px} @media(max-width:800px){main{grid-template-columns:1fr}header{font-size:19px}}
+</style>
+<header><b>◩ &nbsp;SketchOps</b><small>Infrastructure studio</small></header>
+<h1>From sketch to stack.</h1><p>Review your architecture and export a Docker Compose starter and a private AWS network.</p>
+<main><section><h3>01 / Your sketch</h3>
+<div class=row><label class=upload>Upload sketch<input id=file hidden type=file accept="image/png,image/jpeg,image/webp"></label><button id=sample>Load sample</button></div>
+<img id=preview hidden alt="Selected architecture sketch">
+<textarea id=notes rows=3 placeholder="Add requirements, e.g. 3 API replicas and Redis"></textarea>
+<details open><summary>Analyze with ChatGPT</summary>Copy the prompt, attach your sketch in a GPT-6.3 Astra chat and paste its JSON reply below. Only share diagrams you have permission to upload.
+<p></p><button id=copy>Copy prompt</button>
+<textarea id=result rows=3 placeholder="Paste architecture JSON"></textarea><button class=primary id=apply>Import architecture</button></details>
+<details><summary>Direct Astra API · optional</summary>Send the image and notes to OpenAI through a configured server.<input type=password id=token placeholder="Demo access code"><button id=live>Analyze sketch</button></details>
+<p role=status id=status></p></section>
+<article><nav><h3 style="margin:0">02 / Architecture</h3><small id=source>Sample</small></nav>
+<div id=map></div><div class=row id=controls></div><p id=review></p>
+<nav><select id=tab aria-label="Generated file"><option>compose.yaml</option><option>main.tf</option><option>README.txt</option></select><button class=primary id=download>↓ Download ZIP</button></nav><pre id=code></pre></article></main>
+<script src=engine.js></script><script src=app.js></script></html>
